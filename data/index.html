@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>ESP32 Health Monitor</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="UTF-8">
+
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <script src="/chart.js"></script>
+
+    <link rel="stylesheet" type="text/css" href="/style.css">
+</head>
+
+<body>
+    <div class="container">
+        <img src="/logo.png" alt="Logo Dự án" class="logo">
+        <h1>ESP32 Health Monitor</h1>
+
+        <div id="status" class="status-connecting...">CONNECTING...</div>
+        <div id="alert-box" class="alert-box alert-measuring">Đang khởi tạo...</div>
+
+        <div id="max-card" class="card card-max">
+            <h2>❤️ Vital Signs</h2>
+            <div class="value-group">
+                <div class="value-item">
+                    <h2>BPM</h2>
+                    <span id="bpm" class="value">--</span>
+                    <span class="unit"> bpm</span>
+                </div>
+                <div class="value-item">
+                    <h2>SpO2</h2>
+                    <span id="spo2" class="value">--</span>
+                    <span class="unit"> %</span>
+                </div>
+            </div>
+        </div>
+
+        <div id="chart-card" class="card card-chart">
+            <h2>📈 Real-time PPG Waveform</h2>
+            <canvas id="ppgChart"></canvas>
+        </div>
+
+        <div id="temp-card" class="card card-temp">
+            <h2>🌡️ Temperature</h2>
+            <div class="value-item">
+                <span id="temp" class="value">--</span>
+                <span class="unit"> &deg;C</span>
+            </div>
+        </div>
+
+        <div id="ai-card" class="card card-ai">
+            <h2>🤖 Trợ lý AI Gemini</h2>
+            <div id="ai-response-box"></div>
+            <div class="ai-query-group">
+                <textarea id="ai-query-input" rows="2" placeholder="Hỏi AI bất cứ điều gì..."></textarea>
+                <button id="btn-ai-query">Gửi</button>
+            </div>
+        </div>
+
+        <div class="buttons">
+            <button id="btn-pause">Pause / Resume</button>
+            <button id="btn-mode">Switch Mode</button>
+            <button id="btn-ai-diagnose">🔬 Chuẩn đoán AI (từ chỉ số)</button>
+            <button id="btn-restart">Restart</button>
+        </div>
+
+        <div class="footer-info">
+            <p class="footer-title">Người thực hiện</p>
+            <div class="student-container">
+                <div class="student">
+                    <strong>Nguyễn Văn Cường</strong>
+                    <span>MSSV: 211411021</span>
+                </div>
+                <div class="student">
+                    <strong>Phạm Đăng Khôi</strong>
+                    <span>MSSV: 211402815</span>
+                </div>
+            </div>
+            <p class="footer-class">Lớp: Kỹ thuật điện tử - Tin học công nghiệp 1 -K62</p>
+        </div>
+
+    </div>
+
+    <script src="/app.js"></script>
+</body>
+
+</html>
