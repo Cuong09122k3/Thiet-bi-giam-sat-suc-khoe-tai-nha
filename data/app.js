@@ -24,7 +24,7 @@ var isPausedJS = false; // Cờ báo trạng thái Paused (phía JS)
 const SAMPLES_PER_TICK = 4; // Số mẫu vẽ mỗi lần render (20ms / 5ms-mỗi-điểm = 4 điểm)
 // --- KẾT THÚC ---
 
-/** * @brief Khởi tạo kết nối WebSocket. 
+/* Khởi tạo kết nối WebSocket. 
  */
 function initWebSocket() {
     console.log('Trying to open a WebSocket connection...');
@@ -34,7 +34,7 @@ function initWebSocket() {
     websocket.onmessage = onMessage;
 }
 
-/** * @brief Xử lý sự kiện khi WebSocket mở. 
+/* Xử lý sự kiện khi WebSocket mở. 
  */
 function onOpen(event) {
     console.log('Connection opened');
@@ -48,7 +48,7 @@ function onOpen(event) {
     });
 }
 
-/** * @brief Xử lý sự kiện khi WebSocket đóng (tự động kết nối lại). 
+/** * Xử lý sự kiện khi WebSocket đóng (tự động kết nối lại). 
  */
 function onClose(event) {
     console.log('Connection closed');
@@ -61,8 +61,8 @@ function onClose(event) {
     setTimeout(initWebSocket, 2000);
 }
 
-/** * @brief Xử lý tin nhắn nhận được từ WebSocket. 
- * @param event Sự kiện tin nhắn (chứa event.data).
+/* Xử lý tin nhắn nhận được từ WebSocket. 
+ * Event Sự kiện tin nhắn (chứa event.data).
  */
 function onMessage(event) {
     var msg = event.data;
@@ -86,8 +86,8 @@ function onMessage(event) {
     }
 }
 
-/** * @brief Cập nhật giao diện (UI) với dữ liệu JSON. 
- * @param data Đối tượng JSON nhận từ WebSocket.
+/* Cập nhật giao diện (UI) với dữ liệu JSON. 
+ *  data Đối tượng JSON nhận từ WebSocket.
  */
 function updateSensorData(data) {
     var bpmEl = document.getElementById('bpm');
@@ -203,7 +203,7 @@ function updateSensorData(data) {
     }
 }
 
-/** * @brief Khởi tạo biểu đồ Chart.js. 
+/*Khởi tạo biểu đồ Chart.js. 
  */
 function initChart() {
     var ctx = document.getElementById('ppgChart').getContext('2d');
@@ -249,8 +249,8 @@ function initChart() {
         }
     });
 }
-/** * @brief Vòng lặp render biểu đồ (50fps) từ Jitter Buffer. 
- * @note Được gọi bởi setInterval (20ms/lần).
+/* Vòng lặp render biểu đồ (50fps) từ Jitter Buffer. 
+ *  Được gọi bởi setInterval (20ms/lần).
  */
 function renderChartLoop() {
 
@@ -292,7 +292,7 @@ function renderChartLoop() {
     ppgChart.update('none'); // 'none' = không có animation
 }
 
-/** * @brief Gửi câu hỏi AI tùy chỉnh. 
+/* Gửi câu hỏi AI tùy chỉnh. 
  */
 function sendAIQuery() {
     var queryInput = document.getElementById('ai-query-input');
@@ -305,7 +305,7 @@ function sendAIQuery() {
     }
 }
 
-/** * @brief Gửi yêu cầu chuẩn đoán AI (dựa trên chỉ số). 
+/* Gửi yêu cầu chuẩn đoán AI (dựa trên chỉ số). 
  */
 function sendAIDiagnosis() {
     var bpm = document.getElementById('bpm').innerText;
@@ -334,7 +334,7 @@ function sendAIDiagnosis() {
     websocket.send("AI_DIAGNOSE");
     aiResponseEl.innerHTML = '<span class="loading-text">Đang gửi chỉ số cho AI, vui lòng chờ...</span>';
 }
-/** * @brief Xử lý nhấn nút Restart (có confirm).
+/* Xử lý nhấn nút Restart (có confirm).
  */
 function handleRestart() {
 
@@ -358,8 +358,8 @@ function handleRestart() {
 }
 
 
-/** * @brief Hàm chạy khi trang tải xong (window.onload). 
- * @note Gán sự kiện cho các nút.
+/* Hàm chạy khi trang tải xong (window.onload). 
+ * Gán sự kiện cho các nút.
  */
 window.onload = function () {
     // 1. Khởi tạo

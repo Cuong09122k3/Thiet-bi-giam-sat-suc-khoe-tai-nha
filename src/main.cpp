@@ -226,10 +226,11 @@ void updateOLED(float bpm, float spo2, float tempC, bool finger, bool paused, bo
     if (!modeMeasure) {
         // Chế độ đo Nhiệt độ
         display.setTextSize(2);
-        display.setCursor(0, 25);
-        display.print("Temp:"); 
+        display.setCursor(0, 20);
+        display.print("Temp:\n"); 
+        display.print(" ");
         display.print(tempC, 2);
-        display.setTextSize(1); display.print("o");
+        display.setTextSize(1); display.print(" o");
         display.setTextSize(2); display.print("C");
     } else {
         // Chế độ đo SpO2/BPM
