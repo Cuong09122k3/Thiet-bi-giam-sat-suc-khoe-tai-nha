@@ -1,8 +1,3 @@
-// ============================================================
-// main.cpp
-// Phiên bản ổn định: Sóng mượt, Auto-scale, Chống Lag
-// ============================================================
-
 #include <Wire.h>             
 #include "MAX30105.h"         
 #include <OneWire.h>          
@@ -101,7 +96,7 @@ DallasTemperature tempSensor(&oneWire);
 MAX30105 particleSensor;
 
 // -------------------------------------------------------------------------
-// HÀM VẼ ĐỒ THỊ TRÊN OLED (Auto-scale + Chống lag khi pause/no finger)
+// HÀM VẼ ĐỒ THỊ TRÊN OLED 
 // -------------------------------------------------------------------------
 void drawOLEDGraph(uint32_t rawValue, bool isPausedState, bool hasFinger) {
     // 1. ĐANG PAUSE -> ĐÓNG BĂNG HÌNH ẢNH
@@ -280,7 +275,7 @@ void updateOLED(float bpm, float spo2, float tempC, bool finger, bool paused, bo
 }
 
 // -------------------------------------------------------------------------
-// TASK DISPLAY (Sửa lại bản gốc: 40ms/lần, gửi Web mỗi 200ms)
+// TASK DISPLAY 
 // -------------------------------------------------------------------------
 void taskDisplay(void *pvParameters){
     (void) pvParameters;
@@ -540,13 +535,13 @@ void setup() {
     mux = xSemaphoreCreateMutex();
     aiQueue = xQueueCreate(5, sizeof(AIPrompt)); 
     Wire.begin(21, 22); 
-    if (!particleSensor.begin(Wire, I2C_SPEED_FAST)) { Serial.println("⛔ MAX30102 FAIL!"); while (1) vTaskDelay(1000/portTICK_PERIOD_MS); }
+    if (!particleSensor.begin(Wire, I2C_SPEED_FAST)) { Serial.println("MAX30102 FAIL!"); while (1) vTaskDelay(1000/portTICK_PERIOD_MS); }
     const uint8_t MAX_LED_BRIGHTNESS = 0x7F; const uint8_t MAX_SAMPLE_AVERAGE = 4; const uint8_t MAX_LED_MODE = 2;          
     const uint16_t MAX_SAMPLE_RATE = 200; const uint16_t MAX_PULSE_WIDTH = 411; const uint16_t MAX_ADC_RANGE = 16384;    
     particleSensor.setup(MAX_LED_BRIGHTNESS, MAX_SAMPLE_AVERAGE, MAX_LED_MODE, MAX_SAMPLE_RATE, MAX_PULSE_WIDTH, MAX_ADC_RANGE);
     particleSensor.enableDIETEMPRDY();
     tempSensor.begin(); delay(200);
-    if (!display.begin(SSD1306_SWITCHCAPVCC, 0x3C)) { if (!display.begin(SSD1306_SWITCHCAPVCC, 0x3D)) { Serial.println("⛔ OLED FAIL!"); while (1) vTaskDelay(1000/portTICK_PERIOD_MS); }}
+    if (!display.begin(SSD1306_SWITCHCAPVCC, 0x3C)) { if (!display.begin(SSD1306_SWITCHCAPVCC, 0x3D)) { Serial.println("OLED FAIL!"); while (1) vTaskDelay(1000/portTICK_PERIOD_MS); }}
     display.clearDisplay(); display.setTextSize(2); display.setTextColor(WHITE);
     display.setCursor(10, 25); display.print("Booting..."); display.display();
     connectToWiFiOrAP_OLED(); setupWebServer();
